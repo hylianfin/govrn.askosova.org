@@ -5,18 +5,18 @@ import { Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { ALL_ROLES, ROLE_INFO } from "@/lib/roles";
-import { setUserRole } from "@/lib/actions/roles";
+import { setAccountStatus, setEmailVerified, setUserRole } from "@/lib/actions/roles";
 import type { Role } from "@/lib/types";
 
 export type UserRow = {
-  id: string; name: string; email: string; grade: number | null; homeroom: string | null; joined: string; roles: Role[];
+  id: string; name: string; email: string; grade: number | null; homeroom: string | null; joined: string; status: "active" | "suspended"; verified: boolean; roles: Role[];
 };
 
 function initials(s: string) {
   return s.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("") || "?";
 }
 
-export function UserList({ users: initial, editable, currentUserId }: { users: UserRow[]; editable: boolean; currentUserId: string }) {
+export function UserList({ users: initial, editable, manageAccounts = false, currentUserId }: { users: UserRow[]; editable: boolean; manageAccounts?: boolean; currentUserId: string }) {
   const [users, setUsers] = useState(initial);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Role | "all">("all");
@@ -44,6 +44,27 @@ export function UserList({ users: initial, editable, currentUserId }: { users: U
     startTransition(async () => {
       const res = await setUserRole(u.id, role, !has);
       if (!res.ok) { apply(has); setErrors((p) => ({ ...p, [u.id]: res.error })); }
+    });
+  }
+
+  function changeStatus(u: UserRow) {
+    const next = u.status === "active" ? "suspended" : "active";
+    if (next === "suspended" && !confirm(`Suspend ${u.name}? They will not be able to sign in.`)) return;
+    setUsers((prev) => prev.map((x) => x.id === u.id ? { ...x, status: next } : x));
+    setErrors((p) => ({ ...p, [u.id]: "" }));
+    startTransition(async () => {
+      const res = await setAccountStatus(u.id, next);
+      if (!res.ok) { setUsers((prev) => prev.map((x) => x.id === u.id ? { ...x, status: u.status } : x)); setErrors((p) => ({ ...p, [u.id]: res.error })); }
+    });
+  }
+
+  function changeVerification(u: UserRow) {
+    const next = !u.verified;
+    setUsers((prev) => prev.map((x) => x.id === u.id ? { ...x, verified: next } : x));
+    setErrors((p) => ({ ...p, [u.id]: "" }));
+    startTransition(async () => {
+      const res = await setEmailVerified(u.id, next);
+      if (!res.ok) { setUsers((prev) => prev.map((x) => x.id === u.id ? { ...x, verified: u.verified } : x)); setErrors((p) => ({ ...p, [u.id]: res.error })); }
     });
   }
 
@@ -82,6 +103,10 @@ export function UserList({ users: initial, editable, currentUserId }: { users: U
                 <p className="text-xs text-muted-foreground">
                   {u.grade ? `Grade ${u.grade}` : "Grade not set"}{u.homeroom ? ` · ${u.homeroom}` : ""} · Joined {new Date(u.joined).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                 </p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  <Badge variant={u.status === "active" ? "success" : "danger"}>{u.status === "active" ? "Active" : "Suspended"}</Badge>
+                  <Badge variant={u.verified ? "info" : "warning"}>{u.verified ? "Email verified" : "Email unverified"}</Badge>
+                </div>
               </div>
               {!editable && (
                 <div className="flex max-w-[50%] flex-wrap justify-end gap-1">
@@ -102,6 +127,12 @@ export function UserList({ users: initial, editable, currentUserId }: { users: U
                     </button>
                   );
                 })}
+              </div>
+            )}
+            {manageAccounts && (
+              <div className="flex flex-wrap gap-1.5 sm:pl-[3.25rem]" role="group" aria-label={`Account controls for ${u.name}`}>
+                <button type="button" onClick={() => changeStatus(u)} className={cn("rounded-full border px-3 py-1 text-xs font-medium transition-colors", u.status === "active" ? "border-danger/30 text-danger hover:bg-danger/5" : "border-success/30 text-success hover:bg-success/5")}>{u.status === "active" ? "Suspend account" : "Activate account"}</button>
+                <button type="button" onClick={() => changeVerification(u)} className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">{u.verified ? "Mark email unverified" : "Mark email verified"}</button>
               </div>
             )}
             {errors[u.id] && <p role="alert" className="text-sm text-danger sm:pl-[3.25rem]">{errors[u.id]}</p>}

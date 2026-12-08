@@ -1,28 +1,29 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { getSession } from "@/lib/auth/sessions";
 import type { Role, Profile } from "@/lib/types";
 
-// Cached per request so layouts and pages share one lookup (and one claim) instead of repeating it.
-export const getCurrentUser = cache(async () => {
-  const supabase = await createClient();
-  // getClaims verifies the signed session token locally, so it needs no round trip to the auth server.
-  const { data } = await supabase.auth.getClaims();
-  const claims = data?.claims;
-  if (!claims?.sub) return null;
-  const id = claims.sub as string;
+/** Who is signed in (id and email only), without loading their profile. Cached per request. */
+export const getAuthUser = cache(async () => {
+  const session = await getSession();
+  return session ? { id: session.userId, email: session.email } : null;
+});
 
-  // One round trip for everything. The claim turns responses imported earlier (e.g. from Google Forms)
-  // into this person's application once their email is confirmed; the database checks that itself, and a
-  // failure there must never block the page.
+// Cached per request so layouts and pages share one lookup instead of repeating it.
+export const getCurrentUser = cache(async () => {
+  const session = await getSession();
+  if (!session) return null;
+  const id = session.userId;
+  const supabase = await createClient();
+
   const [{ data: profile }, { data: roles }] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", id).maybeSingle(),
     supabase.from("user_roles").select("role").eq("user_id", id),
-    supabase.rpc("claim_my_imported_responses").then(() => null, () => null),
   ]);
 
   return {
     id,
-    email: (claims.email as string | undefined) ?? "",
+    email: session.email,
     profile: (profile as Profile | null) ?? null,
     roles: (roles ?? []).map((r: { role: Role }) => r.role as Role),
   };

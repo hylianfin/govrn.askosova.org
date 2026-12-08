@@ -88,7 +88,7 @@ export function VoteCountingConsole() {
         </div>
       )}
       {view === "admin" && (
-        <CountingConsole key={view} demo api={sim.api} initial={sim.view()} isAdmin base="/staff" />
+        <CountingConsole key={view} demo api={sim.api} initial={sim.view()} isAdmin base="/admin" />
       )}
       {view === "history" && <BallotHistory key="h" api={sim.api} eyebrow="Review console" />}
       {view === "integrity" && <IntegritySettings key="i" api={sim.api} initial={[]} isAdmin />}

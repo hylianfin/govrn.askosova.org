@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthUser } from "@/lib/auth/session";
 import { validTimezone, wallToIso } from "@/lib/datetime";
 import type { PollKind, ShowResults } from "@/lib/votes";
 
@@ -18,7 +19,7 @@ const refresh = () => { revalidatePath("/vote"); revalidatePath("/government/vot
 
 async function session() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   return user ? { supabase, user } : null;
 }
 

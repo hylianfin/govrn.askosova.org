@@ -3,7 +3,7 @@ import { getCurrentUser, isAdmin } from "@/lib/auth/session";
 import { CountingConsoleClient } from "@/components/counting/counting-console-client";
 import { EMPTY_LIVE, type LiveState } from "@/lib/live";
 
-export async function CountingPage({ base }: { base: "/staff" | "/admin" }) {
+export async function CountingPage({ base }: { base: "/admin" }) {
   const user = await getCurrentUser();
   const supabase = await createClient();
   const [{ data }, { data: alerts }] = await Promise.all([

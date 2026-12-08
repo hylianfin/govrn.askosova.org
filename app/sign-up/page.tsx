@@ -10,9 +10,9 @@ import { signUp } from "@/lib/auth/actions";
 import { useConfig } from "@/components/config-provider";
 
 const points = [
-  { icon: Users, title: "Run for office", desc: "Apply solo for the Senate or as a four-member Executive Team." },
-  { icon: Megaphone, title: "Campaign your way", desc: "Share your platform once staff have reviewed your materials." },
-  { icon: CalendarDays, title: "Never miss a date", desc: "Deadlines, debates and Election Day, all in one timeline." },
+  { icon: Users, title: "Your school, your say", desc: "Vote in student polls and see how student government decides." },
+  { icon: Megaphone, title: "Stay informed", desc: "Announcements from the election team appear on the home page." },
+  { icon: CalendarDays, title: "Election Day", desc: "Results are published as soon as the count is confirmed." },
 ];
 
 export default function SignUpPage() {
@@ -22,14 +22,14 @@ export default function SignUpPage() {
 
   if (state?.success) {
     return (
-      <AuthShell eyebrow="Almost there" heading="Check your inbox." points={points}>
+      <AuthShell eyebrow="Almost there" heading="Verify your email." points={points}>
         <div className="rounded-xl border border-border bg-card p-8 text-center shadow-sm">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-success">
             <CheckCircle2 className="h-7 w-7" aria-hidden />
           </span>
-          <h1 className="mt-5 font-display text-3xl font-bold uppercase leading-none tracking-tight text-navy">Confirm your email</h1>
+          <h1 className="mt-5 font-display text-3xl font-bold uppercase leading-none tracking-tight text-navy">Check your email</h1>
           <p role="status" className="mt-3 text-muted-foreground">{state.success}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Open the link we sent to finish creating your account.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Open the link, then enter the password you chose to finish. Nothing arrived? Check spam, or use Forgot password on the sign-in page.</p>
           <Button asChild variant="outline" className="mt-6 w-full">
             <Link href="/sign-in">Back to sign in</Link>
           </Button>
@@ -41,7 +41,7 @@ export default function SignUpPage() {
   return (
     <AuthShell eyebrow="Join the election" heading="Make your mark." points={points}>
       <AuthHeading eyebrow="Create account" title={`Join ${cfg.siteName}`}>
-        Students register with their school details. Staff accounts are provisioned by administrators.
+        Register with your school email and choose a password. Administrator access is granted by an existing administrator.
       </AuthHeading>
 
       <form action={action} className="space-y-5">

@@ -1,4 +1,4 @@
-export type Role = "student" | "executive_member" | "volunteer" | "admin";
+export type Role = "student" | "admin";
 
 export type ApplicationStatus =
   | "not_started"
@@ -40,6 +40,8 @@ export interface Profile {
   homeroom: string | null;
   created_at: string;
   updated_at: string;
+  email_verified?: boolean;
+  account_status?: "active" | "suspended";
 }
 
 export interface UserRole {
@@ -81,8 +83,6 @@ export interface FormQuestion {
 
 export const ROLE_LABELS: Record<Role, string> = {
   student: "Student",
-  executive_member: "Executive Team Member",
-  volunteer: "Volunteer",
   admin: "Administrator",
 };
 

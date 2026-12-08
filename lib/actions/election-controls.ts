@@ -10,6 +10,6 @@ export async function setElectionEnabled(enabled: boolean, reason = ""): Promise
   const { error } = await supabase.rpc("set_election_enabled", { p_enabled: enabled, p_reason: reason });
   if (error) return { ok: false, error: error.message };
 
-  ["/admin", "/admin/settings", "/admin/attendance", "/admin/polling-desk", "/staff/polling-desk", "/dashboard/polling-desk"].forEach((path) => revalidatePath(path));
+  ["/admin", "/admin/settings", "/admin/attendance"].forEach((path) => revalidatePath(path));
   return { ok: true, message: enabled ? "Election features are enabled." : "Election features are disabled." };
 }

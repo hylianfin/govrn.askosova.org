@@ -1,40 +1,15 @@
 import type { Role } from "@/lib/types";
 
 export type NavIcon =
-  | "home" | "user" | "file" | "users" | "megaphone" | "bell" | "volunteer"
+  | "home" | "user" | "file" | "users" | "megaphone" | "bell"
   | "check" | "vote" | "settings" | "shield" | "log" | "calendar" | "list" | "trophy" | "form" | "scale" | "building";
 
 export interface NavItem { href: string; label: string; icon: NavIcon; group?: string }
 
-export function studentNav(roles: Role[] = []): NavItem[] {
+export function studentNav(): NavItem[] {
   return [
-    { href: "/dashboard", label: "Overview", icon: "home", group: "Home" },
-    { href: "/dashboard/applications", label: "Applications", icon: "file", group: "Election" },
-    { href: "/dashboard/team", label: "My Team", icon: "users", group: "Election" },
-    { href: "/dashboard/campaign", label: "Campaign", icon: "megaphone", group: "Election" },
+    { href: "/", label: "Home", icon: "home", group: "Home" },
     { href: "/vote", label: "Student Votes", icon: "vote", group: "Election" },
-    { href: "/dashboard/volunteer", label: "Volunteer Tasks", icon: "volunteer", group: "Election" },
-    ...(roles.includes("volunteer") ? [{ href: "/dashboard/polling-desk", label: "Polling Desk", icon: "vote" as const, group: "Election" }] : []),
-    { href: "/dashboard/notifications", label: "Notifications", icon: "bell", group: "Account" },
-    { href: "/dashboard/profile", label: "Profile", icon: "user", group: "Account" },
-  ];
-}
-
-export function staffNav(): NavItem[] {
-  return [
-    { href: "/staff", label: "Overview", icon: "home", group: "Home" },
-    { href: "/staff/applications", label: "Applications", icon: "file", group: "Review" },
-    { href: "/staff/applications/executive-teams", label: "Executive Teams", icon: "users", group: "Review" },
-    { href: "/staff/applications/senate", label: "Senate Applicants", icon: "building", group: "Review" },
-    { href: "/staff/eligibility", label: "Eligibility", icon: "scale", group: "Review" },
-    { href: "/staff/campaign-approvals", label: "Campaign Approvals", icon: "check", group: "Review" },
-    { href: "/staff/announcements", label: "Announcements", icon: "megaphone", group: "Operations" },
-    { href: "/staff/volunteers", label: "Volunteers", icon: "volunteer", group: "Operations" },
-    { href: "/staff/senate-members", label: "Senate Members", icon: "building", group: "Operations" },
-    { href: "/staff/polling-desk", label: "Polling Desk", icon: "vote", group: "Election day" },
-    { href: "/staff/election-results", label: "Election Results", icon: "trophy", group: "Election day" },
-    { href: "/staff/ballot-history", label: "Ballot History", icon: "log", group: "Election day" },
-    { href: "/staff/practice", label: "Practice (sample data)", icon: "list", group: "Election day" },
   ];
 }
 
@@ -60,7 +35,7 @@ export function governmentNav(): NavItem[] {
     { href: "/government/meetings", label: "Meetings", icon: "calendar", group: "Operations" },
     { href: "/government/members", label: "Members", icon: "users", group: "Operations" },
     { href: "/government/actions", label: "Action items", icon: "list", group: "Operations" },
-    { href: "/government/treasury", label: "Treasury", icon: "list", group: "Operations" },
+    { href: "/government/finances", label: "Finances", icon: "list", group: "Operations" },
   ];
 }
 
@@ -81,6 +56,5 @@ export function consoleLinks(roles: Role[]) {
 
 export function navForRoles(roles: Role[]) {
   if (roles.includes("admin")) return { title: "Admin", nav: adminNav(), label: "Administrator" };
-  if (roles.includes("volunteer")) return { title: "Volunteer", nav: studentNav(roles), label: "Volunteer" };
   return { title: "Student", nav: studentNav(), label: "Student" };
 }

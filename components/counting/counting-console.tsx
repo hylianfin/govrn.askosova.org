@@ -69,7 +69,7 @@ function withPending(server: LiveState, pending: Pending[]): LiveState {
   };
 }
 
-export function CountingConsole({ api, initial, isAdmin, base = "/staff", alerts = [], onDismissAlert, pollMs = 20000, demo = false }: {
+export function CountingConsole({ api, initial, isAdmin, base = "/admin", alerts = [], onDismissAlert, pollMs = 20000, demo = false }: {
   api: CountApi; initial: LiveState; isAdmin: boolean; base?: string; alerts?: ConsoleAlert[]; onDismissAlert?: (id: string) => void; pollMs?: number; demo?: boolean;
 }) {
   const { school: schoolName, kind: kindName, race: raceName } = useLabels();

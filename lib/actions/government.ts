@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthUser } from "@/lib/auth/session";
 import { formatWhen, validTimezone, wallToIso } from "@/lib/datetime";
 import {
   OFFICES, OFFICE_LABEL, type AgendaKind, type AttendanceStatus, type MeetingBody, type MeetingStatus, type Office,
@@ -31,7 +32,7 @@ const refresh = () => revalidatePath("/government", "layout");
 /** The signed-in person, if they may change government records ("run") or manage the roster ("admin"). */
 async function ctx(need: "run" | "admin") {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return null;
   if (need === "admin") {
     const { data } = await supabase.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin");
@@ -43,7 +44,7 @@ async function ctx(need: "run" | "admin") {
 
 async function memberCtx() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return null;
   const { data } = await supabase.rpc("can_see_government", { uid: user.id });
   return data ? { supabase, user } : null;
@@ -51,7 +52,7 @@ async function memberCtx() {
 
 async function financeCtx() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return null;
   const { data } = await supabase.rpc("can_manage_finance", { uid: user.id });
   return data ? { supabase, user } : null;

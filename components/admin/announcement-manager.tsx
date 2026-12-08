@@ -13,7 +13,7 @@ const field = "w-full rounded-md border border-input bg-background px-3 text-sm 
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "Draft");
 
 // Write, edit, publish and remove the notices shown on the public home page.
-export function AnnouncementManager({ initial }: { initial: Announcement[] }) {
+export function AnnouncementManager({ initial, authorId }: { initial: Announcement[]; authorId: string | null }) {
   const router = useRouter();
   const [editing, setEditing] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -32,7 +32,7 @@ export function AnnouncementManager({ initial }: { initial: Announcement[] }) {
     const row = { title: title.trim(), body: body.trim(), published: publish, published_at: publish ? current?.published_at ?? new Date().toISOString() : null, updated_at: new Date().toISOString() };
     const { error } = editing
       ? await supabase.from("announcements").update(row).eq("id", editing)
-      : await supabase.from("announcements").insert({ ...row, author_id: (await supabase.auth.getUser()).data.user?.id });
+      : await supabase.from("announcements").insert({ ...row, author_id: authorId });
     setBusy(false);
     if (error) return toast.error(error.message);
     reset();

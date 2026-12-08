@@ -16,7 +16,7 @@ const STATUS = {
 };
 
 // Election-day status and shortcuts for the staff and admin overview pages.
-export async function ElectionDayCard({ base }: { base: "/staff" | "/admin" }) {
+export async function ElectionDayCard({ base }: { base: "/admin" }) {
   const user = await getCurrentUser();
   const supabase = await createClient();
   const config = await getConfig();

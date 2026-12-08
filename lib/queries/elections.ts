@@ -15,18 +15,6 @@ export async function getCurrentElection() {
   }
 }
 
-export async function getElectionEvents(electionId?: string) {
-  try {
-    const supabase = await createClient();
-    let q = supabase.from("election_events").select("*").order("order_index", { ascending: true });
-    if (electionId) q = q.eq("election_id", electionId);
-    const { data } = await q;
-    return data ?? [];
-  } catch {
-    return [];
-  }
-}
-
 export async function getAnnouncements(publishedOnly = true) {
   try {
     const supabase = await createClient();

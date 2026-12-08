@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useConfig } from "@/components/config-provider";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard, User, FileText, Users, Megaphone, Bell, HandHelping, ClipboardCheck, Vote,
+  LayoutDashboard, User, FileText, Users, Megaphone, Bell, ClipboardCheck, Vote,
   Settings, ShieldCheck, ScrollText, CalendarDays, ListChecks, Trophy, LogOut, Menu, X, Scale, Building2, ClipboardList,
   ArrowLeftRight,
 } from "lucide-react";
@@ -14,7 +14,7 @@ import type { NavItem, NavIcon } from "@/lib/nav";
 
 const ICONS: Record<NavIcon, React.ComponentType<{ className?: string }>> = {
   home: LayoutDashboard, user: User, file: FileText, users: Users, megaphone: Megaphone, bell: Bell,
-  volunteer: HandHelping, check: ClipboardCheck, vote: Vote, settings: Settings, shield: ShieldCheck,
+  check: ClipboardCheck, vote: Vote, settings: Settings, shield: ShieldCheck,
   log: ScrollText, calendar: CalendarDays, list: ListChecks, trophy: Trophy, form: ClipboardList,
   scale: Scale, building: Building2,
 };

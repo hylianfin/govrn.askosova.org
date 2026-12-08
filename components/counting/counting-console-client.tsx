@@ -6,7 +6,7 @@ import { createCountApi } from "@/components/counting/api";
 import { createClient } from "@/lib/supabase/client";
 import type { LiveState } from "@/lib/live";
 
-export function CountingConsoleClient({ initial, isAdmin, base, alerts }: { initial: LiveState; isAdmin: boolean; base: "/staff" | "/admin"; alerts: ConsoleAlert[] }) {
+export function CountingConsoleClient({ initial, isAdmin, base, alerts }: { initial: LiveState; isAdmin: boolean; base: "/admin"; alerts: ConsoleAlert[] }) {
   const api = useMemo(() => createCountApi(), []);
   const [open, setOpen] = useState(alerts);
   const dismiss = useCallback(async (id: string) => {
