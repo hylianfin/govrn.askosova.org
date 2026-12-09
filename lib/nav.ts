@@ -35,6 +35,7 @@ export function governmentNav(): NavItem[] {
     { href: "/government/meetings", label: "Meetings", icon: "calendar", group: "Operations" },
     { href: "/government/members", label: "Members", icon: "users", group: "Operations" },
     { href: "/government/actions", label: "Action items", icon: "list", group: "Operations" },
+    { href: "/government/feedback", label: "Student feedback", icon: "file", group: "Operations" },
     { href: "/government/finances", label: "Finances", icon: "list", group: "Operations" },
   ];
 }

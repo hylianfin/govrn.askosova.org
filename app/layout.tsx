@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Oswald } from "next/font/google";
+import { Geist, Geist_Mono, Oswald, Source_Serif_4 } from "next/font/google";
 import { Toaster } from "sonner";
 import { ConfigProvider } from "@/components/config-provider";
 import { getConfig } from "@/lib/config-server";
@@ -21,6 +21,11 @@ const oswald = Oswald({
   weight: ["500", "600", "700"],
 });
 
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin", "latin-ext"],
+});
+
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getConfig();
   return {
@@ -34,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ConfigProvider value={config}>{children}</ConfigProvider>

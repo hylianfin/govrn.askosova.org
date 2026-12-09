@@ -15,7 +15,7 @@ export default async function AdminUsersPage() {
         <StatTile label="Students" value={has("student")} icon={<GraduationCap className="h-5 w-5" />} />
         <StatTile label="Administrators" value={has("admin")} icon={<ShieldCheck className="h-5 w-5" />} />
       </div>
-      <UserList users={users} editable={false} manageAccounts currentUserId={me?.id ?? ""} />
+      <UserList users={users} editable manageAccounts currentUserId={me?.id ?? ""} />
     </div>
   );
 }

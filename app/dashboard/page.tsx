@@ -9,6 +9,7 @@ export default async function DashboardPage() {
   return (
     <section className="space-y-4 p-6">
       <h1 className="text-3xl font-bold">Dashboard</h1>
+      <p><Link className="font-semibold text-primary underline" href="/feedback">Share student feedback</Link></p>
       {admin || access?.seat ? (
         <div className="space-y-3">
           <p>Choose a console to get started.</p>

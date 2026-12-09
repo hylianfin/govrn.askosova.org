@@ -35,31 +35,127 @@ const middleSchoolSenators = [
 ];
 
 const executivePositions = [
-  { key: 'president', label: 'President', number: '01' },
-  { key: 'vice_president', label: 'Vice President', number: '02' },
-  { key: 'secretary', label: 'Secretary', number: '03' },
-  { key: 'treasurer', label: 'Treasurer', number: '04' },
+  { key: 'president', label: 'President' },
+  { key: 'vice_president', label: 'Vice President' },
+  { key: 'secretary', label: 'Secretary' },
+  { key: 'treasurer', label: 'Treasurer' },
 ] as const;
+
+const schools = [
+  { code: 'hs', title: 'High School', band: 'bg-[#122c4d] hover:bg-[#0d2240]' },
+  { code: 'ms', title: 'Middle School', band: 'bg-[#31588e] hover:bg-[#284a79]' },
+] as const;
+
+// A centered, wide-tracked section title with a hairline, as on president-ksgov.net.
+function SectionTitle({ id, children, note }: { id?: string; children: React.ReactNode; note?: string }) {
+  return (
+    <div className="text-center">
+      <h3 id={id} className="text-sm font-semibold uppercase tracking-[0.24em] text-[#122c4d]">{children}</h3>
+      <span className="mx-auto mt-4 block h-0.5 w-10 bg-[#e44045]" aria-hidden="true" />
+      {note ? <p className="mt-4 font-serif text-sm text-[#4a5b72]">{note}</p> : null}
+    </div>
+  );
+}
 
 function SchoolTeam({ code, members, unavailable }: { code: 'hs' | 'ms'; members: PublicMember[]; unavailable: boolean }) {
   const school = code === 'hs' ? 'High School' : 'Middle School';
   const senators = [...(code === 'hs' ? highSchoolSenators : middleSchoolSenators)].sort((a, b) => a.localeCompare(b));
-  return <section aria-labelledby="school-heading" className="pb-16 pt-10">
-    <div className="border-b-2 border-navy pb-6"><p className="text-sm font-semibold text-primary">Student Government / {school}</p><h2 id="school-heading" className="mt-2 font-sans not-italic text-3xl font-bold text-navy sm:text-4xl">{school} representatives</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-navy/70">The executive officers and senators representing {school.toLowerCase()} students.</p></div>
-    <section aria-labelledby="executive-heading" className="mt-10"><div className="border-b border-navy/25 pb-4"><h3 id="executive-heading" className="font-sans not-italic text-2xl font-bold">Executive leadership</h3><p className="mt-2 text-sm text-navy/65">The elected officers of the student government.</p></div><div className="overflow-x-auto"><table className="w-full min-w-[420px] border-collapse text-left text-sm"><thead className="bg-[#eef0f4] text-navy"><tr><th scope="col" className="w-1/3 px-4 py-3 font-bold">Office</th><th scope="col" className="px-4 py-3 font-bold">Representative</th></tr></thead><tbody>{executivePositions.map(position => {const office = `${code}_${position.key}` as Office; const name = executiveMembers[office] ?? members.find(member => member.office === office)?.name; return <tr key={office} className="border-b border-navy/15"><th scope="row" className="px-4 py-4 font-medium text-navy/70">{position.label}</th><td className="px-4 py-4 font-semibold">{name || (unavailable ? 'Temporarily unavailable' : 'Not listed yet')}</td></tr>;})}</tbody></table></div></section>
-    <section aria-labelledby="senators-heading" className="mt-12"><div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-navy pb-4"><div><h3 id="senators-heading" className="font-sans not-italic text-2xl font-bold">Members of the Senate</h3><p className="mt-2 text-sm text-navy/65">Senators representing {school.toLowerCase()} students.</p></div><p className="text-sm text-navy/60">{senators.length} members</p></div><ul className="grid sm:grid-cols-2">{senators.map(name => <li key={name} className="border-b border-navy/15 px-4 py-4 text-sm font-semibold even:bg-[#f5f6f8]">{name}</li>)}</ul></section>
-  </section>;
+  return (
+    <section aria-labelledby="school-heading" className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8">
+      <div className="text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b3282e]">Student Government / {school}</p>
+        <h2 id="school-heading" className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#122c4d] sm:text-5xl">{school} representatives</h2>
+        <p className="mx-auto mt-4 max-w-xl font-serif text-base leading-7 text-[#4a5b72]">
+          The executive officers and senators representing {school.toLowerCase()} students.
+        </p>
+      </div>
+
+      <section aria-labelledby="executive-heading" className="mt-16">
+        <SectionTitle id="executive-heading" note="The elected officers of the student government.">Executive leadership</SectionTitle>
+        <dl className="mt-10 grid border-l border-t border-[#dfe3e8] sm:grid-cols-2 lg:grid-cols-4">
+          {executivePositions.map(position => {
+            const office = `${code}_${position.key}` as Office;
+            const name = executiveMembers[office] ?? members.find(member => member.office === office)?.name;
+            return (
+              <div key={office} className="border-b border-r border-[#dfe3e8] px-6 py-8">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b3282e]">{position.label}</dt>
+                <dd className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#122c4d]">
+                  {name || <span className="text-base font-normal text-[#4a5b72]">{unavailable ? 'Temporarily unavailable' : 'Not listed yet'}</span>}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+
+      <section aria-labelledby="senators-heading" className="mt-20">
+        <SectionTitle id="senators-heading" note={`${senators.length} senators representing ${school.toLowerCase()} students.`}>Members of the Senate</SectionTitle>
+        <ul className="mt-10 grid gap-x-12 border-t border-[#dfe3e8] sm:grid-cols-2 lg:grid-cols-3">
+          {senators.map(name => (
+            <li key={name} className="border-b border-[#dfe3e8] py-4 font-serif text-lg text-[#122c4d]">{name}</li>
+          ))}
+        </ul>
+      </section>
+    </section>
+  );
 }
 
 export default async function TeamsPage({ searchParams }: { searchParams: Promise<{ school?: string }> }) {
   const { school } = await searchParams;
   const selected = school === 'hs' || school === 'ms' ? school : null;
   const { members, unavailable } = selected ? await getPublicMembers() : { members: [], unavailable: false };
-  return <div className="flex min-h-screen flex-col bg-white text-navy"><SiteHeader /><main className="mx-auto w-full max-w-7xl flex-1 px-5 pb-16 sm:px-8">
-    <nav aria-label="Breadcrumb" className="flex items-center gap-2 py-6 text-sm"><Link href="/" className="text-primary underline hover:no-underline">Home</Link><span aria-hidden="true" className="text-navy/50">/</span><span aria-current="page" className="text-navy/70">Student government</span><span aria-hidden="true" className="text-navy/50">/</span><span aria-current="page">Representatives</span></nav>
-    <div className="border-b-4 border-navy pb-8 pt-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">American School of Kosova</p><h1 className="mt-3 font-sans not-italic text-4xl font-bold leading-tight sm:text-5xl">Student government representatives</h1><p className="mt-4 max-w-3xl text-base leading-7 text-navy/70">Find the students who serve on the executive team and Senate for your school.</p></div>
-    <div className="grid gap-10 pt-9 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14"><aside aria-label="Student government navigation"><h2 className="border-b-2 border-navy pb-3 text-sm font-bold uppercase tracking-wider">In this section</h2><nav className="flex flex-col text-sm"><Link href="/teams" className="border-b border-navy/15 py-3 font-semibold text-primary underline underline-offset-4">Representatives</Link><Link href="/handbook" className="border-b border-navy/15 py-3 text-primary underline underline-offset-4 hover:no-underline">Student government handbook</Link><Link href="/#announcements" className="border-b border-navy/15 py-3 text-primary underline underline-offset-4 hover:no-underline">Announcements</Link></nav></aside>
-    <div className="min-w-0"><section aria-labelledby="choose-school"><h2 id="choose-school" className="font-sans not-italic text-2xl font-bold">Choose a school</h2><p className="mt-2 text-sm leading-6 text-navy/65">Select High School or Middle School to view its representatives.</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{[{code:'hs',title:'High School',description:'Executive team and senators'}, {code:'ms',title:'Middle School',description:'Executive team and senators'}].map(option => <Link key={option.code} href={`/teams?school=${option.code}#school-heading`} aria-current={selected === option.code ? 'page' : undefined} className={`group flex min-h-24 items-center justify-between border-l-4 px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected === option.code ? 'border-primary bg-[#e9edf8]' : 'border-navy/30 bg-[#f1f3f6] hover:border-primary hover:bg-[#e9edf8]'}`}><span><span className="block text-base font-bold text-primary underline underline-offset-2">{option.title}</span><span className="mt-1 block text-sm text-navy/65">{option.description}</span></span><ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" /></Link>)}</div></section>
-    {selected ? <SchoolTeam code={selected} members={members} unavailable={unavailable} /> : <div className="mt-8 border border-navy/15 bg-[#f8f9fb] px-5 py-5 text-sm leading-6 text-navy/70">Select a school above to open its directory.</div>}</div></div>
-  </main><SiteFooter /></div>;
+  return (
+    <div className="flex min-h-screen flex-col bg-white text-[#122c4d]">
+      <SiteHeader />
+      <main className="flex-1">
+        {/* Wordmark panel: flat navy with a centered seal and a serif title (president-ksgov.net) */}
+        <section aria-label="American School of Kosova Student Government" className="bg-[#122c4d] text-white">
+          <div className="mx-auto flex max-w-7xl flex-col items-center px-5 py-14 text-center sm:px-8 sm:py-20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/logo-mark.png" width={96} height={96} alt="" className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
+            <p className="mt-8 font-serif text-sm uppercase tracking-[0.34em] text-white/75 sm:text-base">American School of Kosova</p>
+            <p className="mt-3 font-serif text-3xl font-semibold uppercase tracking-[0.14em] sm:text-5xl">Student Government</p>
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-3xl px-5 pb-14 pt-14 text-center sm:px-8">
+          <h1 className="text-xl font-semibold uppercase tracking-[0.28em]">Our representatives</h1>
+          <span className="mx-auto mt-4 block h-0.5 w-10 bg-[#e44045]" aria-hidden="true" />
+          <p className="mt-6 font-serif text-lg leading-8 text-[#4a5b72]">
+            Find the students who serve on the executive team and the Senate for your school. Choose a school to open its directory.
+          </p>
+        </div>
+
+        {/* Full-width bands separated by thin white gaps, labels set at the edge (whitehouse.gov) */}
+        <nav aria-label="Choose a school" className="flex flex-col gap-1">
+          {schools.map(option => {
+            const active = selected === option.code;
+            return (
+              <Link
+                key={option.code}
+                href={`/teams?school=${option.code}#school-heading`}
+                aria-current={active ? 'page' : undefined}
+                className={`group block text-white transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white ${option.band} ${active ? 'border-b-4 border-[#e44045]' : 'border-b-4 border-transparent'}`}
+              >
+                <span className="mx-auto flex min-h-44 max-w-7xl items-end justify-between gap-6 px-5 py-8 sm:px-8">
+                  <span className="font-serif text-4xl font-semibold tracking-tight sm:text-6xl">{option.title}</span>
+                  <span className="flex items-center gap-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.2em] sm:text-xs">
+                    <span className="hidden sm:inline">{active ? 'Viewing' : 'Executive team and senators'}</span>
+                    <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {selected ? (
+          <SchoolTeam code={selected} members={members} unavailable={unavailable} />
+        ) : (
+          <p className="mx-auto max-w-xl px-5 py-20 text-center font-serif text-lg text-[#4a5b72]">Select a school above to open its directory.</p>
+        )}
+      </main>
+      <SiteFooter />
+    </div>
+  );
 }
