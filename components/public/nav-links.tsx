@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 
 export const publicNav = [
-  { href: "/", label: "Candidates" },
+  { href: "/", label: "Home" },
+  { href: "/teams", label: "Teams" },
+  { href: "/handbook", label: "Handbook" },
+  { href: "/#resources", label: "Resources" },
   { href: "/vote", label: "Vote" },
 ];
 
@@ -21,8 +24,8 @@ export function NavLinks({ mobile = false }: { mobile?: boolean }) {
             href={n.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "shrink-0 rounded-md px-3 py-2 font-display text-sm font-medium uppercase tracking-wider transition-colors",
-              active ? "bg-primary text-white" : "text-navy/70 hover:bg-muted hover:text-navy",
+              "shrink-0 px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
+              active ? "text-primary" : "text-navy/60 hover:text-navy",
             )}
           >
             {n.label}

@@ -1,45 +1,26 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { NavLinks } from "@/components/public/nav-links";
-import { getConfig } from "@/lib/config-server";
+import Link from 'next/link';
+import { getConfig } from '@/lib/config-server';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/teams', label: 'Our representatives' },
+  { href: '/handbook', label: 'Student government' },
+  { href: '/feedback', label: 'Student feedback' },
+  { href: '/#announcements', label: 'News & updates' },
+];
 
 export async function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
-  const c = await getConfig();
-  return (
-    <header className="sticky top-0 z-50 w-full bg-card shadow-sm">
-      <div className="bg-navy text-white">
-        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 text-[11px] font-medium uppercase tracking-[0.18em] sm:px-6">
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-danger animate-pulse-ring" />
-            Student Government Elections
-          </span>
-          <span className="hidden text-white/60 sm:inline">{c.organizationName}</span>
-        </div>
-      </div>
-      <div className="border-b border-border">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.logoUrl} alt={c.siteName} width={40} height={40} className="h-10 w-10 rounded-full object-contain" />
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-lg font-bold uppercase tracking-wide text-navy">{c.siteName}</span>
-              <span className="mt-0.5 hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-danger sm:block">{c.tagline}</span>
-            </div>
-          </Link>
-          <NavLinks />
-          <div className="flex items-center gap-2">
-            {signedIn ? (
-              <Button asChild size="sm"><Link href="/dashboard">Dashboard</Link></Button>
-            ) : (
-              <>
-                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link href="/sign-in">Sign In</Link></Button>
-              </>
-            )}
-          </div>
-        </div>
-        <NavLinks mobile />
-      </div>
-      <div className="ribbon" />
-    </header>
-  );
+  const config = await getConfig();
+  return <header className="relative z-50 border-b border-[#dce1e8] bg-white text-[#122c4d]">
+    <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
+      <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="ASK Student Government home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={config.logoUrl} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12" />
+        <span className="border-l border-[#d8dce4] pl-3 text-[15px] font-bold leading-tight tracking-tight sm:text-base">ASK <span className="hidden sm:inline">Student Government</span><span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#6c7b8d] sm:text-[10px]">American School of Kosova</span></span>
+      </Link>
+      <div className="hidden items-center gap-7 lg:flex">{links.map(link => <Link key={link.href} href={link.href} className="text-[11px] font-bold text-[#31455e] transition-colors hover:text-[#e44045]">{link.label}</Link>)}<Link href="/vote" className="text-[11px] font-bold text-[#e44045]">Student votes</Link></div>
+      <Link href={signedIn ? '/dashboard' : '/sign-in'} className="shrink-0 bg-[#122c4d] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#e44045]">{signedIn ? 'Dashboard' : 'Sign in'}</Link>
+    </div>
+    <nav aria-label="Public navigation" className="border-t border-[#edf0f3] bg-[#f7f8fa] lg:hidden"><div className="flex gap-6 overflow-x-auto px-5 py-3 sm:px-8">{links.map(link => <Link key={link.href} href={link.href} className="shrink-0 text-[10px] font-bold uppercase tracking-[0.13em] text-[#31455e]">{link.label}</Link>)}<Link href="/vote" className="shrink-0 text-[10px] font-bold uppercase tracking-[0.13em] text-[#e44045]">Votes</Link></div></nav>
+  </header>;
 }

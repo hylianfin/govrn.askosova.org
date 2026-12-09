@@ -1,44 +1,19 @@
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { PageHero } from "@/components/public/page-hero";
-import { HomeBoard, type Race } from "@/components/public/home-board";
-import { createClient } from "@/lib/supabase/server";
-import { getConfig } from "@/lib/config-server";
-import { getAnnouncements } from "@/lib/queries/elections";
-import { ChevronDown, Megaphone } from "lucide-react";
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, UsersRound } from 'lucide-react';
+import { SiteHeader } from '@/components/site-header';
+import { SiteFooter } from '@/components/site-footer';
+import { getAnnouncements } from '@/lib/queries/elections';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
+type Notice = { id: string; title: string; body: string; published_at: string | null; created_at: string };
 
-// The public page: who is running, per race, in ballot order, and the votes live once counting has started.
 export default async function HomePage() {
-  const [supabase, config] = await Promise.all([createClient(), getConfig()]);
-  const [{ data: candidates }, { data: results, error }, notices] = await Promise.all([supabase.rpc("public_candidates"), supabase.rpc("public_results"), getAnnouncements(true)]);
-
-  return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      <SiteHeader />
-      <PageHero eyebrow={config.organizationName} title={!error && results?.status && results.status !== "not_started" ? "Election results" : "Who is running"} />
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-10 px-4 py-12 sm:px-6">
-        {notices.length > 0 && (
-          <details open className="group" id="notices">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b-2 border-navy pb-2 [&::-webkit-details-marker]:hidden">
-              <h2 className="flex items-center gap-2 font-display text-2xl font-bold uppercase text-navy"><Megaphone className="h-5 w-5 text-danger" /> Announcements <span className="rounded-full bg-danger px-2 py-0.5 align-middle font-sans text-xs font-semibold text-white">{notices.length}</span></h2>
-              <ChevronDown className="h-6 w-6 shrink-0 text-navy transition-transform group-open:rotate-180" aria-hidden />
-            </summary>
-            <ul className="mt-4 space-y-3">
-              {notices.map((n: any) => (
-                <li key={n.id} className="rounded-xl border border-border border-l-4 border-l-danger bg-card p-4">
-                  <p className="font-display text-lg font-semibold uppercase leading-tight text-navy">{n.title}</p>
-                  <p className="text-xs text-muted-foreground">{new Date(n.published_at || n.created_at).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" })}</p>
-                  <p className="mt-2 whitespace-pre-line text-sm">{n.body}</p>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-        <HomeBoard config={config} candidates={(candidates ?? []) as Race[]} results={error ? null : results} />
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  const notices = (await getAnnouncements(true)) as Notice[];
+  return <div className="flex min-h-screen flex-col bg-[#f7f8fa] text-[#142b4d]"><SiteHeader /><main className="flex-1">
+    <section className="border-b border-[#d8dce3] bg-white"><div className="mx-auto grid max-w-7xl md:min-h-[480px] md:grid-cols-[1.2fr_.8fr]"><div className="flex flex-col justify-center px-6 py-16 sm:px-10 md:py-20"><div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-[#31588e]"><span className="h-2 w-2 rounded-full bg-[#e44045]" />American School of Kosova</div><h1 className="max-w-2xl text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-7xl">Student voices.<br /><span className="text-[#31588e]">Shared future.</span></h1><p className="mt-7 max-w-lg text-base leading-8 text-[#53647b] sm:text-lg">Your place for student government, school representatives, and updates from across our community.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/teams" className="inline-flex items-center gap-8 bg-[#122c4d] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#e44045]">Meet your representatives <ArrowRight className="h-4 w-4" /></Link><Link href="/handbook" className="inline-flex items-center gap-5 border border-[#cbd3dd] bg-white px-6 py-4 text-sm font-semibold transition-colors hover:border-[#122c4d]">Explore the handbook <ArrowRight className="h-4 w-4" /></Link></div></div><div className="relative flex min-h-[280px] items-center justify-center overflow-hidden bg-[#31588e] px-8 py-12 text-white"><div aria-hidden="true" className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[28px] border-white/10" /><div className="relative flex flex-col items-center text-center">{
+      /* eslint-disable-next-line @next/next/no-img-element */
+      }<img src="/images/logo-mark.png" width={112} height={112} alt="" className="h-24 w-24 object-contain sm:h-28 sm:w-28" /><p className="mt-7 text-xs font-semibold uppercase tracking-[0.18em] text-white/65">American School of Kosova</p><p className="mt-3 text-2xl font-bold tracking-[-0.03em] sm:text-3xl">Student Government</p><span className="mt-6 h-1 w-9 bg-[#e44045]" /></div></div></div></section>
+    <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-20"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#31588e]">Find what you need</p><h2 className="mt-3 text-3xl font-bold not-italic tracking-tight sm:text-4xl">Explore student government</h2></div><p className="max-w-sm text-sm leading-6 text-[#68788b]">Information, representatives, and resources for our school community.</p></div><div className="mt-9 grid border-t border-[#cbd3dd] md:grid-cols-3">{[{title:'Our representatives',desc:'Meet the students serving High School and Middle School.',href:'/teams',Icon:UsersRound},{title:'Government handbook',desc:'Learn about our purpose, roles, and elections.',href:'/handbook',Icon:BookOpen},{title:'Academic calendar',desc:'Find important school dates on the ASK website.',href:'https://askosova.org/academic-calendar/',Icon:CalendarDays}].map(({title,desc,href,Icon})=><Link key={href} href={href} className="group flex min-h-52 flex-col border-b border-[#cbd3dd] py-7 pr-7 md:border-r md:pl-7 md:first:pl-0 md:last:border-r-0"><Icon className="h-6 w-6 text-[#31588e]" aria-hidden="true" /><h3 className="mt-5 text-xl font-bold not-italic">{title}</h3><p className="mt-2 text-sm leading-6 text-[#68788b]">{desc}</p><span className="mt-auto pt-5 text-[#31588e]">{href.startsWith('http')?<ArrowUpRight className="h-5 w-5"/>:<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1"/>}</span></Link>)}</div></section>
+    <section id="announcements" className="bg-white"><div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-20"><div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#172f51] pb-6"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#31588e]">From student government</p><h2 className="mt-3 text-3xl font-bold not-italic tracking-tight sm:text-4xl">News & updates</h2></div><span className="text-sm text-[#68788b]">Stay informed</span></div>{notices.length ? <div className="grid gap-x-10 md:grid-cols-2">{notices.map(n=><article key={n.id} className="border-b border-[#d8dce3] py-7"><time className="text-xs font-semibold uppercase tracking-wider text-[#68788b]" dateTime={n.published_at || n.created_at}>{new Date(n.published_at || n.created_at).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'Europe/Belgrade'})}</time><h3 className="mt-3 text-xl font-bold not-italic">{n.title}</h3><p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#53647b]">{n.body}</p></article>)}</div> : <p className="border-b border-[#d8dce3] py-10 text-sm text-[#68788b]">There are no announcements at the moment. Please check back for updates.</p>}</div></section>
+  </main><SiteFooter /></div>;
 }
