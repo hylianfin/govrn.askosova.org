@@ -24,7 +24,7 @@
   --radius: 0.625rem;
 }
 
-::selection { background: #d6b56c; color: #102a4a; }
+::selection { background: #98B3EA; color: #04063f; }
 
 @theme inline {
   --color-background: var(--background);

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/cn";
 
-const inputClass = "h-12 bg-card pl-10 text-base";
+const inputClass = "h-13 rounded-sm border-[#bcc9dc] bg-white pl-11 text-base text-[#101c38] shadow-none transition-colors placeholder:text-[#8995a8] hover:border-[#7488a8] focus-visible:border-[#0003dc] focus-visible:ring-[#0003dc]/25";
 
 export function AuthField({
   id,
@@ -20,7 +20,7 @@ export function AuthField({
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
       <div className="relative">
-        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+        <Icon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
         <Input id={id} name={id} className={cn(inputClass, className)} {...props} />
       </div>
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
@@ -40,7 +40,7 @@ export function PasswordField({
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
       <div className="relative">
-        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+        <Icon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
         <Input id={id} name={id} type={shown ? "text" : "password"} className={cn(inputClass, "pr-11")} {...props} />
         <button
           type="button"

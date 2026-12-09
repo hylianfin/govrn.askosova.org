@@ -16,7 +16,7 @@ const points = [
   { icon: ShieldCheck, title: "Signed out elsewhere", desc: "Setting a new password ends every other session on your account." },
 ];
 
-const submitClass = "h-12 w-full bg-primary font-display text-base uppercase tracking-wider";
+const submitClass = "h-13 w-full rounded-sm bg-[#0003dc] text-sm font-semibold tracking-normal text-white hover:bg-[#0003b5]";
 
 export function ForgotPasswordForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, undefined);

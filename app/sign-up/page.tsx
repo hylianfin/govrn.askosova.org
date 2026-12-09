@@ -77,7 +77,7 @@ export default function SignUpPage() {
           type="submit"
           size="lg"
           disabled={pending}
-          className="h-12 w-full bg-danger font-display text-base uppercase tracking-wider hover:bg-danger/90"
+          className="h-13 w-full rounded-sm bg-[#0003dc] text-sm font-semibold tracking-normal text-white hover:bg-[#0003b5]"
         >
           {pending ? "Creating account…" : (<>Create account <ArrowRight className="h-4 w-4" aria-hidden /></>)}
         </Button>

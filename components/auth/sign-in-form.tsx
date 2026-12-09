@@ -43,7 +43,7 @@ export function SignInForm({ next, notice }: { next: string; notice?: string }) 
           type="submit"
           size="lg"
           disabled={busy}
-          className="h-12 w-full bg-primary font-display text-base uppercase tracking-wider"
+          className="h-13 w-full rounded-sm bg-[#0003dc] text-sm font-semibold tracking-normal text-white hover:bg-[#0003b5]"
         >
           {busy ? "Signing in…" : (<>Sign in <ArrowRight className="h-4 w-4" aria-hidden /></>)}
         </Button>
